@@ -35,6 +35,6 @@ test('CommonJS：静态方法与 ESM 命名导出一致', () => {
 })
 
 test('浏览器全局产物可通过包名子路径解析', () => {
-  const file = require.resolve('zh-address-parse/dist/zh-address-parse.global.js')
+  const file = require.resolve('@qisen/zh-address-parse/dist/zh-address-parse.global.js')
   assert.ok(file.endsWith('zh-address-parse.global.js'), file)
 })

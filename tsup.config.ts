@@ -4,8 +4,8 @@ import { defineConfig } from 'tsup'
 const CJS_ENTRIES = ['dist/index.cjs', 'dist/data/area.cjs', 'dist/data/street.cjs']
 
 /**
- * 让 CommonJS 侧的 require 直接拿到可用值：require('zh-address-parse') 得到解析函数，
- * require('zh-address-parse/area') 得到数据对象，而不是 { default, ... } 命名空间。
+ * 让 CommonJS 侧的 require 直接拿到可用值：require('@qisen/zh-address-parse') 得到解析函数，
+ * require('@qisen/zh-address-parse/area') 得到数据对象，而不是 { default, ... } 命名空间。
  *
  * esbuild 会把 footer 注入到 exports 赋值之前（那时 module.exports.default 还不存在），
  * 所以只能在构建完成后追加。写成幂等形式，watch 下重复执行也不会把导出置空。

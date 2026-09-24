@@ -69,9 +69,9 @@ function resolveIndex(options: ParseOptions): RegionIndex {
   const area = options.area ?? defaultArea
   if (!area) {
     throw new Error(
-      '[zh-address-parse] 未注册行政区划数据。请先引入独立数据文件：\n' +
-        "  import { AddressParse } from 'zh-address-parse'\n" +
-        "  import areaData from 'zh-address-parse/area'\n" +
+      '[@qisen/zh-address-parse] 未注册行政区划数据。请先引入独立数据文件：\n' +
+        "  import AddressParse from '@qisen/zh-address-parse'\n" +
+        "  import areaData from '@qisen/zh-address-parse/area'\n" +
         '  AddressParse.use(areaData)',
     )
   }

@@ -1,4 +1,4 @@
-zh-address-parse
+@qisen/zh-address-parse
 ===========
 
 中国大陆收货地址智能解析。纯 TypeScript 编写，核心零运行时依赖，行政区划数据以独立文件引入。
@@ -6,7 +6,7 @@ zh-address-parse
 ## 安装
 
 ```sh
-npm i zh-address-parse -S
+npm i @qisen/zh-address-parse -S
 ```
 
 ## 使用方法
@@ -14,10 +14,10 @@ npm i zh-address-parse -S
 ### ESM / TypeScript
 
 ```ts
-import AddressParse, { createParser } from 'zh-address-parse'
-import areaData from 'zh-address-parse/area'
+import AddressParse, { createParser } from '@qisen/zh-address-parse'
+import areaData from '@qisen/zh-address-parse/area'
 // 街道数据体积较大，按需引入；引入后自动开启街道级解析
-import streetData from 'zh-address-parse/street'
+import streetData from '@qisen/zh-address-parse/street'
 
 // 注册全局默认数据
 AddressParse.use(areaData, streetData)
@@ -28,8 +28,8 @@ const result = AddressParse('广东省深圳市南山区粤海街道科技园南
 不希望使用全局注册时，用 `createParser` 创建互相隔离的解析函数：
 
 ```ts
-import { createParser } from 'zh-address-parse'
-import areaData from 'zh-address-parse/area'
+import { createParser } from '@qisen/zh-address-parse'
+import areaData from '@qisen/zh-address-parse/area'
 
 const parse = createParser(areaData)
 parse('北京市海淀区中关村大街1号')
@@ -38,8 +38,8 @@ parse('北京市海淀区中关村大街1号')
 ### CommonJS
 
 ```js
-const AddressParse = require('zh-address-parse')
-const areaData = require('zh-address-parse/area')
+const AddressParse = require('@qisen/zh-address-parse')
+const areaData = require('@qisen/zh-address-parse/area')
 
 AddressParse.use(areaData)
 const result = AddressParse('上海市浦东新区世纪大道100号')
@@ -50,7 +50,7 @@ const result = AddressParse('上海市浦东新区世纪大道100号')
 浏览器版本已内置省市区三级数据，无需再注册。
 
 ```html
-<script src="https://unpkg.com/zh-address-parse/dist/zh-address-parse.global.js"></script>
+<script src="https://unpkg.com/@qisen/zh-address-parse/dist/zh-address-parse.global.js"></script>
 <script>
   const result = window.ZhAddressParse('浙江省杭州市余杭区文一西路969号 李四 13900139000')
   console.log(result)
@@ -121,8 +121,8 @@ type ExtraGovData = {
 - `demo/node.mjs`：Node 端示例，`npm run demo` 运行，含街道四级解析、`createParser` 与 `extraGovData`。
 
 ```ts
-import AddressParse from 'zh-address-parse'
-import areaData from 'zh-address-parse/area'
+import AddressParse from '@qisen/zh-address-parse'
+import areaData from '@qisen/zh-address-parse/area'
 
 AddressParse.use(areaData)
 
