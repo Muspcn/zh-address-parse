@@ -1,0 +1,66 @@
+{
+  "name": "@qisen/zh-address-parse",
+  "version": "0.0.1",
+  "description": "中国大陆收货地址智能解析，纯 TypeScript，零运行时依赖，支持省/市/区县/街道四级解析，行政区划数据独立文件引入并可一键更新",
+  "keywords": [
+    "address",
+    "address-parse",
+    "地址解析",
+    "省市区",
+    "行政区划",
+    "typescript"
+  ],
+  "license": "Apache License",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "unpkg": "./dist/zh-address-parse.global.js",
+  "jsdelivr": "./dist/zh-address-parse.global.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./area": {
+      "types": "./dist/data/area.d.ts",
+      "import": "./dist/data/area.js",
+      "require": "./dist/data/area.cjs"
+    },
+    "./street": {
+      "types": "./dist/data/street.d.ts",
+      "import": "./dist/data/street.js",
+      "require": "./dist/data/street.cjs"
+    },
+    "./dist/*": "./dist/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "scripts/update-gov-data.mjs",
+    "README.md"
+  ],
+  "bin": {
+    "zh-address-parse-update": "./scripts/update-gov-data.mjs"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "pretest": "tsup",
+    "test": "node --test \"test/**/*.test.mjs\"",
+    "demo": "node demo/node.mjs",
+    "update:area": "node scripts/update-gov-data.mjs",
+    "update:street": "node scripts/update-gov-data.mjs --with-street",
+    "size": "node scripts/report-size.mjs",
+    "publish:npm": "npm publish --access public --registry https://registry.npmjs.org/"
+  },
+  "devDependencies": {
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
