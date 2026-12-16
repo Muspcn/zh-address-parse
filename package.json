@@ -1,6 +1,6 @@
 {
   "name": "@qisen/zh-address-parse",
-  "version": "0.0.1",
+  "version": "0.0.3",
   "description": "中国大陆收货地址智能解析，纯 TypeScript，零运行时依赖，支持省/市/区县/街道四级解析，行政区划数据独立文件引入并可一键更新",
   "keywords": [
     "address",
