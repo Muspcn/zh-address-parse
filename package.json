@@ -57,7 +57,7 @@
     "build": "tsup",
     "typecheck": "tsc --noEmit",
     "pretest": "tsup",
-    "test": "node --test \"test/**/*.test.mjs\"",
+    "test": "node --test",
     "demo": "node demo/node.mjs",
     "update:area": "node scripts/update-gov-data.mjs",
     "update:street": "node scripts/update-gov-data.mjs --with-street",
