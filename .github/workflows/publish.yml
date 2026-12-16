@@ -1,13 +1,16 @@
 name: Publish to npm
 
-# 仅在推送 x.x.x 纯数字版本号标签时触发，例如 0.0.3、1.2.10
+# 推送 x.x.x 纯数字版本号标签时触发，例如 0.0.3、1.2.10
+# workflow_dispatch 便于配置 Trusted Publishing 后手动重跑首次发布
 on:
   push:
     tags:
       - '[0-9]+.[0-9]+.[0-9]+'
+  workflow_dispatch:
 
 permissions:
   contents: read
+  id-token: write # OIDC 免密发布必需
 
 jobs:
   publish:
@@ -15,27 +18,28 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: 检出代码
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: 安装 Node.js 并配置 npm registry
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
-          node-version: 20
+          node-version: 24 # Trusted Publishing 要求 Node >= 22.14 / npm CLI >= 11.5.1
           registry-url: https://registry.npmjs.org/
+          package-manager-cache: false
 
       - name: 同步版本号
         run: |
-          TAG="${GITHUB_REF_NAME}"
-          echo "检测到标签: ${TAG}"
-
-          # 二次校验，防止 glob 匹配到不符合规范的名称
-          if ! [[ "${TAG}" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-            echo "标签格式不符合 x.x.x 规范: ${TAG}"
-            exit 1
+          echo "当前 ref: ${GITHUB_REF_NAME}"
+          if [[ "${GITHUB_REF}" == refs/tags/* ]]; then
+            TAG="${GITHUB_REF_NAME}"
+            # 二次校验，防止 glob 匹配到不符合规范的名称
+            if ! [[ "${TAG}" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+              echo "标签格式不符合 x.x.x 规范: ${TAG}"
+              exit 1
+            fi
+            # 始终以标签版本号为准，避免忘记同步 package.json
+            npm version "${TAG}" --no-git-tag-version --allow-same-version
           fi
-
-          # 始终以标签版本号为准，避免忘记同步 package.json
-          npm version "${TAG}" --no-git-tag-version --allow-same-version
           echo "即将发布版本: $(node -p "require('./package.json').version")"
 
       - name: 安装依赖
@@ -50,7 +54,6 @@ jobs:
       - name: 测试
         run: npm test
 
+      # OIDC Trusted Publishing：无需 NPM_TOKEN，provenance 会自动生成
       - name: 发布到 npm
         run: npm publish --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
